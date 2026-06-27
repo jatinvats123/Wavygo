@@ -17,8 +17,6 @@ A production-ready, single-page marketing website for **WavyGo** — a platform 
 
 </div>
 
----
-
 ## Table of Contents
 
 - [Project Overview](#project-overview)
