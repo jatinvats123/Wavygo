@@ -2,13 +2,16 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { BIKE_CATEGORIES } from "../../data";
+import { useTheme } from "@/context/ThemeContext";
 
 export function BikeCategories() {
   const [hovered, setHovered] = useState<string | null>(null);
   const navigate = useNavigate();
+  const { theme } = useTheme();
+  const isDark = theme === "dark";
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-background">
       <div className="max-w-7xl mx-auto px-6">
 
         {/* ── HEADER ───────────────────────────── */}
@@ -26,7 +29,7 @@ export function BikeCategories() {
             </p>
 
             <h2
-              className="text-[#111827]"
+              className="text-foreground"
               style={{
                 fontFamily: "'Outfit', sans-serif",
                 fontWeight: 800,
@@ -37,7 +40,7 @@ export function BikeCategories() {
             </h2>
 
             <p
-              className="text-gray-500 mt-2 max-w-lg"
+              className="text-muted-foreground mt-2 max-w-lg"
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontSize: "0.95rem",
@@ -49,7 +52,7 @@ export function BikeCategories() {
 
           <button
             onClick={() => navigate("/bikes")}
-            className="hidden md:flex items-center gap-2 text-[#1a5c38] border border-[#1a5c38] px-5 py-2.5 rounded-full hover:bg-[#1a5c38] hover:text-white transition-all text-sm"
+            className="hidden md:flex items-center gap-2 text-primary border border-primary px-5 py-2.5 rounded-full hover:bg-primary hover:text-primary-foreground transition-all text-sm"
             style={{
               fontFamily: "'Inter', sans-serif",
               fontWeight: 500,
@@ -68,17 +71,28 @@ export function BikeCategories() {
               onClick={() => navigate(`/bikes/${cat.id}`)}
               onMouseEnter={() => setHovered(cat.id)}
               onMouseLeave={() => setHovered(null)}
-              className="group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
-              style={{ background: cat.color }}
+              className="group relative rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 hover:shadow-xl border"
+              style={{
+                background: isDark
+                  ? "linear-gradient(180deg, rgba(24, 24, 27, 0.98) 0%, rgba(15, 23, 42, 0.94) 100%)"
+                  : cat.color,
+                borderColor: isDark ? "rgba(148, 163, 184, 0.14)" : "rgba(26, 92, 56, 0.08)",
+                boxShadow: isDark
+                  ? "0 18px 40px rgba(0, 0, 0, 0.35)"
+                  : "0 12px 30px rgba(15, 23, 42, 0.08)",
+              }}
             >
               {/* TAG */}
               <div className="absolute top-3 left-3 z-10">
                 <span
-                  className="bg-white/90 backdrop-blur-sm text-[#1a5c38] px-2.5 py-1 rounded-full"
+                  className="backdrop-blur-sm px-2.5 py-1 rounded-full"
                   style={{
                     fontFamily: "'Inter', sans-serif",
                     fontWeight: 600,
                     fontSize: "0.68rem",
+                    background: isDark ? "rgba(15, 23, 42, 0.7)" : "rgba(255, 255, 255, 0.9)",
+                    color: isDark ? "#e2e8f0" : "#1a5c38",
+                    border: isDark ? "1px solid rgba(148, 163, 184, 0.16)" : "none",
                   }}
                 >
                   {cat.tag}
@@ -86,33 +100,41 @@ export function BikeCategories() {
               </div>
 
               {/* IMAGE */}
-              <div className="overflow-hidden h-44">
-                <img
-                  src={cat.img}
-                  alt={cat.name}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                />
-              </div>
-
+             <div
+               className="h-48 sm:h-56 md:h-64 overflow-hidden rounded-2xl flex items-center justify-center"
+               style={{
+                 background: isDark
+                   ? "linear-gradient(180deg, rgba(15, 23, 42, 0.28) 0%, rgba(15, 23, 42, 0.08) 100%)"
+                   : cat.color,
+               }}
+             >
+               <img
+                 src={cat.img}
+                 alt={cat.name}
+                 className="w-full h-full object-contain md:object-cover transition-transform duration-300 group-hover:scale-105"
+               />
+             </div>
               {/* INFO */}
               <div className="p-4">
                 <div className="flex items-start justify-between">
                   <div>
                     <h3
-                      className="text-gray-900"
+                      className=""
                       style={{
                         fontFamily: "'Outfit', sans-serif",
                         fontWeight: 700,
                         fontSize: "1.1rem",
+                        color: isDark ? "#f8fafc" : "#111827",
                       }}
                     >
                       {cat.name}
                     </h3>
 
                     <p
-                      className="text-gray-500 text-xs mt-0.5"
+                      className="text-xs mt-0.5"
                       style={{
                         fontFamily: "'Inter', sans-serif",
+                        color: isDark ? "#cbd5e1" : "#6b7280",
                       }}
                     >
                       {cat.desc}
@@ -121,18 +143,22 @@ export function BikeCategories() {
 
                   <div className="text-right">
                     <p
-                      className="text-[#1a5c38]"
+                      className=""
                       style={{
                         fontFamily: "'Outfit', sans-serif",
                         fontWeight: 800,
                         fontSize: "1rem",
+                        color: isDark ? "#86efac" : "#1a5c38",
                       }}
                     >
                       {cat.price}
                     </p>
                     <p
-                      className="text-gray-400 text-xs"
-                      style={{ fontFamily: "'Inter', sans-serif" }}
+                      className="text-xs"
+                      style={{
+                        fontFamily: "'Inter', sans-serif",
+                        color: isDark ? "#cbd5e1" : "#6b7280",
+                      }}
                     >
                       /day
                     </p>
@@ -151,9 +177,19 @@ export function BikeCategories() {
                     fontWeight: 600,
                     background:
                       hovered === cat.id
-                        ? "#1a5c38"
-                        : "rgba(26,92,56,0.08)",
-                    color: hovered === cat.id ? "white" : "#1a5c38",
+                        ? isDark
+                          ? "#86efac"
+                          : "#1a5c38"
+                        : isDark
+                          ? "rgba(134, 239, 172, 0.12)"
+                          : "rgba(26,92,56,0.08)",
+                    color: hovered === cat.id
+                      ? isDark
+                        ? "#052e16"
+                        : "white"
+                      : isDark
+                        ? "#86efac"
+                        : "#1a5c38",
                   }}
                 >
                   Explore {cat.name}s

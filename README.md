@@ -13,11 +13,9 @@
 
 A production-ready, single-page marketing website for **WavyGo** — a platform connecting riders with self-drive bikes and scooters across Uttarakhand, Himachal Pradesh, and beyond. Originally exported from Figma Make and progressively refactored into a clean, data-driven, type-safe React application.
 
-[📐 View Figma Design](https://www.figma.com/design/f13GAW0wP04Ju0Y2CKsEh6/Wavygo-website) · [📦 Repository](https://github.com/Abhay-Chand/Wavygo)
+[View Figma Design](https://www.figma.com/design/f13GAW0wP04Ju0Y2CKsEh6/Wavygo-website) · [Repository](https://github.com/Abhay-Chand/Wavygo)
 
 </div>
-
----
 
 ## Table of Contents
 
@@ -252,12 +250,11 @@ Wavygo/
 │   │   └── components/
 │   │       ├── figma/
 │   │       │   └── ImageWithFallback.tsx   # Figma Make image helper (review in Phase 3)
-│   │       └── ui/                    # ⚠️ 46 shadcn/Radix UI components — MOSTLY UNUSED
-│   │           ├── input.tsx          # ✅ KEEP — used in Hero booking form
-│   │           ├── label.tsx          # ✅ KEEP — used in Hero booking form
-│   │           ├── utils.ts           # ✅ KEEP — cn() utility
-│   │           ├── use-mobile.ts      # ✅ KEEP — responsive hook
-│   │           └── [42 others]        # ❌ DELETE in Phase 3
+│   │       └── ui/                    #  46 shadcn/Radix UI components — MOSTLY UNUSED
+│   │           ├── input.tsx          #  KEEP — used in Hero booking form
+│   │           ├── label.tsx          #  KEEP — used in Hero booking form
+│   │           ├── utils.ts           #  KEEP — cn() utility
+│   │           ├── use-mobile.ts      #  KEEP — responsive hook
 │   │
 │   ├── App.tsx                        # Root component — composes all 17 sections
 │   └── main.tsx                       # React DOM entry point

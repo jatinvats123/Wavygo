@@ -1,0 +1,16 @@
+name: Lock Main Branch
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  block-direct-push:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check pusher
+        run: |
+          echo "ERROR: Direct pushes to the main branch are not allowed."
+          exit 1
